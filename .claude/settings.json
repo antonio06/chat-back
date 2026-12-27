@@ -1,0 +1,44 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx -y -p typescript@4.9.5 tsc --noEmit *)",
+      "Bash(npx tslint -c tslint.json *)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git switch -c *)",
+      "Bash(gh issue list *)",
+      "Bash(gh issue view *)",
+      "Bash(gh label list *)",
+      "PowerShell(gh issue list *)",
+      "PowerShell(gh issue view *)",
+      "PowerShell(gh label list *)"
+    ],
+    "ask": [
+      "Bash(gh issue create *)",
+      "PowerShell(gh issue create *)",
+      "Bash(gh issue new *)",
+      "PowerShell(gh issue new *)",
+      "Bash(gh label create *)",
+      "PowerShell(gh label create *)"
+    ],
+    "deny": [
+      "Bash(git commit *)",
+      "PowerShell(git commit *)",
+      "Bash(git push *)",
+      "PowerShell(git push *)",
+      "Bash(git merge *)",
+      "PowerShell(git merge *)",
+      "Bash(gh pr create *)",
+      "PowerShell(gh pr create *)",
+      "Bash(gh pr merge *)",
+      "PowerShell(gh pr merge *)",
+      "Bash(git switch --di*)",
+      "Bash(git switch * --di*)",
+      "Bash(git switch -f *)",
+      "Bash(git switch * -f *)",
+      "Bash(git switch --force *)",
+      "Bash(git switch * --force *)"
+    ]
+  }
+}
