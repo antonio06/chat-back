@@ -11,12 +11,13 @@ Express 4 + TypeScript 3 + socket.io 2. El cliente está en otro repositorio, `a
 - `npm start`: servidor de desarrollo, HTTP en http://localhost:3000 y sockets en el 8080. Se reinicia al guardar. Lo arranca Antonio, no Claude (ver Reglas).
 - `npx -y -p typescript@4.9.5 tsc --noEmit -p . --listFiles false --diagnostics false`: comprueba los tipos. Usa TypeScript 4.9.5 solo para comprobar, sin instalarlo en el proyecto (ver Gotchas).
 - `npx tslint -c tslint.json "src/**/*.ts"`: lint. Los avisos no cambian el código de salida: lee lo que imprime.
-- No hay compilación (`build`) ni tests.
+- No hay compilación (`build`) ni tests. La comprobación de tipos hace de build: además, un hook (`.claude/hooks/type-check-on-stop.mjs`) la ejecuta cuando Claude va a terminar su turno, si hay cambios sin commit en `src/`, `package.json` o `tsconfig.json`.
 
 ## Antes de dar una tarea por terminada
 1. Comprobación de tipos sin errores
 2. Lint sin avisos nuevos
-3. Si has cambiado el comportamiento, dime qué probar con `npm start`. La prueba básica es arrancar también chat-front, entrar con dos usuarios en dos pestañas y enviar un mensaje desde cada una
+3. Si has cambiado archivos, lanza el subagente `code-reviewer` (`.claude/agents/code-reviewer.md`) y espera a que termine, antes de darme el resumen. No hace falta si solo has cambiado archivos `.md` fuera de `.claude/`. Pásale solo el enunciado de la tarea (y el número del issue, si lo hay), sin tu explicación de los cambios. Enséñame sus hallazgos sin aplicarlos: yo decido cuáles se arreglan
+4. Si has cambiado el comportamiento, dime qué probar con `npm start`. La prueba básica es arrancar también chat-front, entrar con dos usuarios en dos pestañas y enviar un mensaje desde cada una
 
 ## Arquitectura (respétala)
 - `src/app.ts`: arranque. Configura Express y socket.io y conecta cada ruta y cada evento con su controlador. Sin lógica de negocio.
@@ -53,7 +54,7 @@ Sockets: el cliente se conecta con `query: { userId }`.
 - Finales de línea LF y salto de línea al final.
 
 ## Gotchas
-- El `tsc` del proyecto (3.9) no sirve para comprobar los tipos en una instalación limpia: no entiende los tipos actuales de Express, da más de cien errores en `node_modules` y no enseña los de `src/`. Cuando se actualice TypeScript, cambia el comando de este archivo y de `.claude/settings.json` por `npx tsc`.
+- El `tsc` del proyecto (3.9) no sirve para comprobar los tipos en una instalación limpia: no entiende los tipos actuales de Express, da más de cien errores en `node_modules` y no enseña los de `src/`. Cuando se actualice TypeScript, cambia el comando de este archivo, de `.claude/settings.json` y de `.claude/hooks/type-check-on-stop.mjs` por `npx tsc`.
 - Un servidor socket.io 4 no acepta por defecto clientes de la versión 2, que es la de chat-front. No lo actualices sin coordinar los dos repositorios.
 - La variable `PORT` solo cambia el puerto HTTP. El de sockets está escrito en `src/app.ts`, y chat-front tiene los dos escritos en su código.
 - `/addMessage` está en `src/constants/routes.ts`, pero no existe como ruta: los mensajes solo llegan por socket.

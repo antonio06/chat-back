@@ -40,5 +40,21 @@
       "Bash(git switch --force *)",
       "Bash(git switch * --force *)"
     ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/type-check-on-stop.mjs"
+            ],
+            "timeout": 120
+          }
+        ]
+      }
+    ]
   }
 }
